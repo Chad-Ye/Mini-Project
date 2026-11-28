@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Course Explorer</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <h1>Course Explorer</h1>
+
+    <section>
+        <h2>Load Courses (JSON)</h2>
+        <input type="file" id="fileInput" accept=".json,application/json">
+        <p id="errorMessage" role="alert"></p>
+    </section>
+
+    <section>
+        <h2>Sort and Filter</h2>
+        <div class="controls">
+            <label for="departmentFilter">Department:</label>
+            <select id="departmentFilter"><option value="All">All</option></select>
+
+            <label for="levelFilter">Level:</label>
+            <select id="levelFilter"><option value="All">All</option></select>
+
+            <label for="creditsFilter">Credits:</label>
+            <select id="creditsFilter"><option value="All">All</option></select>
+
+            <label for="instructorFilter">Instructor:</label>
+            <select id="instructorFilter"><option value="All">All</option></select>
+
+            <label for="sortSelect">Sort By:</label>
+            <select id="sortSelect">
+                <option value="none">None</option>
+                <option value="idAsc">ID (A-Z)</option>
+                <option value="idDesc">ID (Z-A)</option>
+                <option value="titleAsc">Title (A-Z)</option>
+                <option value="titleDesc">Title (Z-A)</option>
+                <option value="semesterAsc">Semester (Earliest first)</option>
+                <option value="semesterDesc">Semester (Latest first)</option>
+            </select>
+        </div>
+    </section>
+
+    <main class="courseContainer">
+        <div id="courseList" aria-label="Course list"></div>
+        <div id="courseDetails">
+            <p>Upload a JSON file and select a course to view its details.</p>
+        </div>
+    </main>
+</body>
+</html>
